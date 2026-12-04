@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2eee5">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A little vinyl café, a quiet winter afternoon, and something for Palak.">
+  <title>Side A | a little place for Palak</title>
+  <link rel="icon" href="assets/record.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/cafe-vinyl.png">
+  <link rel="preload" as="font" href="assets/paper-serif.otf" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-record" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="4"/><circle cx="16" cy="16" r=".7"/><path d="M7 14a10 10 0 0 1 7-7m4 18a10 10 0 0 0 7-7"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="m11 5-5 4H3v6h3l5 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="icon-mute" viewBox="0 0 24 24"><path d="m11 5-5 4H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></symbol>
+    <symbol id="icon-coffee" viewBox="0 0 32 32"><path d="M5 12h19v8a7 7 0 0 1-7 7h-5a7 7 0 0 1-7-7v-8Zm19 2h2a4 4 0 0 1 0 8h-3M3 29h25M10 8c-3-4 3-4 0-7m7 7c-3-4 3-4 0-7"/></symbol>
+    <symbol id="icon-art" viewBox="0 0 32 32"><path d="M5 4h22v24H5zM10 4v24M5 9h22M14 22l4-8 6 8m-10 0h10"/></symbol>
+    <symbol id="icon-travel" viewBox="0 0 32 32"><path d="m3 7 8-3 10 3 8-3v23l-8 3-10-3-8 3V7Zm8-3v23M21 7v23M15 12l3 2-2 3 3 3"/></symbol>
+    <symbol id="icon-pencil" viewBox="0 0 32 32"><path d="m5 21 16-16 6 6-16 16-8 2 2-8Zm13-13 6 6M5 21l6 6m-4-4L23 7"/></symbol>
+    <symbol id="icon-paw" viewBox="0 0 32 32"><path d="M11 19c2-6 8-6 10 0 3 1 5 6 1 8-3 2-4-1-6-1s-4 3-7 1c-4-2-1-7 2-8Z"/><ellipse cx="7" cy="14" rx="3" ry="4" transform="rotate(-25 7 14)"/><ellipse cx="13" cy="7" rx="3" ry="4"/><ellipse cx="21" cy="7" rx="3" ry="4"/><ellipse cx="27" cy="15" rx="3" ry="4" transform="rotate(25 27 15)"/></symbol>
+    <symbol id="icon-door" viewBox="0 0 24 24"><path d="M4 21V4l12-2v19M2 21h20M16 5h4v16M12 12v2"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to the café</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <button class="wordmark" id="homeButton" aria-label="Side A café, back to the beginning">
+      <svg class="brand-disc" aria-hidden="true"><use href="#icon-record"/></svg>
+      <span>side a<span class="brand-sub">COFFEE & RECORDS</span></span>
+    </button>
+    <p class="dedication">a little place for <em>Palak</em></p>
+    <button class="sound-control" id="soundButton" aria-label="Turn music on" aria-pressed="false">
+      <svg aria-hidden="true"><use id="soundIcon" href="#icon-mute"/></svg><span id="soundLabel">Sound off</span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="cover" id="cover" aria-labelledby="coverTitle">
+      <div class="cover-copy">
+        <p class="eyebrow"><span class="tiny-rule"></span> A LITTLE WINTER DAYDREAM</p>
+        <h1 id="coverTitle">I remembered<br>that <em>café.</em></h1>
+        <p class="intro">Hey Palak. Remember the vinyl café you told me you were designing?</p>
+        <p class="intro secondary">I thought it was a lovely idea. So I put together a little place with a few things that reminded me of you.</p>
+        <button class="primary-button enter-button" id="enterButton"><svg aria-hidden="true"><use href="#icon-door"/></svg>Come inside</button>
+        <p class="sound-hint">Best with the sound on. Take your time.</p>
+        <div class="cover-signoff"><span class="pencil-star" aria-hidden="true">✳︎</span><span>coffee, records & a little courage.</span></div>
+      </div>
+      <div class="cover-art">
+        <div class="photo-stack">
+          <div class="paper-tape tape-left" aria-hidden="true"></div>
+          <img class="cover-photo" src="assets/cafe-vinyl.png" width="1536" height="1024" alt="A cozy vinyl café with shelves of records, vintage speakers, a snowy window, art and travel postcards, two coffees, an open sketchbook and a sleeping dog.">
+          <div class="photo-caption"><span>cold outside. good music inside.</span><svg aria-hidden="true"><use href="#icon-coffee"/></svg></div>
+          <div class="record-seal" aria-hidden="true"><span>33⅓ RPM</span><svg><use href="#icon-record"/></svg><span>STAY A WHILE</span></div>
+        </div>
+        <p class="margin-note">a seat by the window, just for you.</p>
+      </div>
+    </section>
+
+    <section class="cafe" id="cafe" aria-labelledby="cafeTitle" hidden>
+      <div class="cafe-intro">
+        <div><p class="eyebrow">SIDE A · SETTLE IN</p><h1 id="cafeTitle">Make yourself <em>at home.</em></h1></div>
+        <p>A few little things made me think of you.<br>Follow the outlines. Save the record for last.</p>
+      </div>
+      <div class="cafe-layout">
+        <div class="scene-column">
+          <div class="scene-frame">
+            <div class="scene" id="scene">
+              <img src="assets/cafe-vinyl.png" width="1536" height="1024" alt="Explore the vinyl café: postcards on the left wall, an art and record collection, a turntable, a sketchbook and a sleeping golden retriever." draggable="false">
+              <div class="window-snow" id="snow" aria-hidden="true"></div>
+              <div class="room-glow" aria-hidden="true"></div>
+              <button class="hotspot scene-outline" style="--x:31.8%;--y:24.8%;--w:5.7%;--h:16.3%" data-note="travel" aria-label="Explore the travel postcards"></button>
+              <button class="hotspot scene-outline" style="--x:31.5%;--y:4.7%;--w:7.8%;--h:19.5%" data-note="art" aria-label="Explore the drawings"></button>
+              <button class="hotspot scene-outline" style="--x:40.8%;--y:5.7%;--w:44.5%;--h:26.5%" data-note="records" aria-label="Explore the vinyl collection"></button>
+              <button class="hotspot scene-outline sketch-outline" style="--x:1%;--y:74.2%;--w:31.4%;--h:15.4%" data-note="ideas" aria-label="Open the sketchbook"></button>
+              <button class="hotspot scene-outline dog-outline" style="--x:59.2%;--y:68.5%;--w:24.7%;--h:20%" data-note="dog" aria-label="Say hello to the dog"></button>
+              <button class="hotspot scene-outline record-hotspot" style="--x:53.6%;--y:34.2%;--w:17%;--h:18.7%" id="recordButton" aria-label="Explore all five details to unlock the record player" aria-describedby="discoveryStatus" disabled></button>
+              <div class="dog-hearts" id="dogHearts" aria-hidden="true"></div>
+            </div>
+          </div>
+          <nav class="discovery-nav" aria-label="Explore the café details">
+            <button data-note="travel"><svg aria-hidden="true"><use href="#icon-travel"/></svg>Postcards</button>
+            <button data-note="art"><svg aria-hidden="true"><use href="#icon-art"/></svg>Art</button>
+            <button data-note="records"><svg aria-hidden="true"><use href="#icon-record"/></svg>Vinyl</button>
+            <button data-note="ideas"><svg aria-hidden="true"><use href="#icon-pencil"/></svg>Ideas</button>
+            <button data-note="dog"><svg aria-hidden="true"><use href="#icon-paw"/></svg>The dog</button>
+          </nav>
+          <div class="discovery-progress"><progress id="discoveryProgress" max="5" value="0" aria-label="Café details discovered"></progress><p id="discoveryStatus" role="status">Five little things to discover before the record.</p></div>
+        </div>
+        <aside class="notes-column">
+          <div class="note-card" id="noteCard" aria-live="polite" aria-atomic="true">
+            <div class="note-pin" aria-hidden="true"></div>
+            <svg class="note-illustration" id="noteIcon" aria-hidden="true"><use href="#icon-coffee"/></svg>
+            <p class="note-kicker" id="noteKicker">A LITTLE NOTE</p>
+            <h2 id="noteTitle">This one's for you.</h2>
+            <p id="noteBody">A window seat, something warm to drink, and a whole wall of records. I had a feeling you'd like it here.</p>
+            <p class="note-handwriting" id="noteFoot">Have a look around.</p>
+          </div>
+          <button class="side-b-card" id="sideBButton" aria-describedby="discoveryStatus" disabled><span class="small-disc" aria-hidden="true"></span><span><small id="sideBKicker">A LITTLE SOMETHING FOR LAST</small><strong>There's a Side B.</strong><span id="sideBHint">Explore the five details first</span></span></button>
+        </aside>
+      </div>
+      <div class="listening-bar">
+        <div class="now-playing"><span class="equalizer" id="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><small id="trackSide">SIDE A · THE CAFÉ</small><strong id="trackTitle">A slow afternoon</strong></span></div>
+        <span class="listening-note" id="listeningNote">soft keys, warm coffee, nowhere to rush.</span>
+        <label class="volume-control"><span>Volume</span><input type="range" id="volume" min="0" max="100" value="35" aria-label="Music volume"></label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span id="footerLeft">A small café. A personal invitation.</span><span>made for Palak <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20C3 14 1 10 4 6c3-3 7-1 8 2 2-3 6-5 9-1 3 5-3 10-9 13Z"/></svg></span></footer>
+
+  <dialog class="invitation-dialog" id="invitationDialog" aria-labelledby="invitationTitle" data-invitation-stage="0">
+    <button class="close-button invitation-sound" id="invitationSound" aria-label="Mute music" aria-pressed="true"><svg aria-hidden="true"><use id="invitationSoundIcon" href="#icon-sound"/></svg></button>
+    <button class="close-button" id="closeInvitation" aria-label="Close invitation and return to the café"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    <div class="invitation-inner">
+      <div class="vinyl-sleeve" aria-hidden="true"><div class="sleeve-record"><div class="record-label">SIDE B<span>for Palak</span></div></div><div class="sleeve-front"><span>SIDE B</span><svg viewBox="0 0 120 90"><path d="M10 38h37v17c0 23-37 23-37 0V38Zm37 5c23-4 21 25-2 20M69 38h36v17c0 23-36 23-36 0V38Zm36 5c20-4 18 24-2 20M6 78h47m12 0h47M22 28c-8-9 9-10 0-19m13 19c-8-9 9-10 0-19M81 28c-8-9 9-10 0-19m13 19c-8-9 9-10 0-19"/></svg><em>a table for two.</em></div></div>
+      <div class="puppy-moment" id="puppyMoment" hidden><img src="assets/puppy-please.png" width="1280" height="1280" alt="A little hand-drawn puppy with floppy ears, hopeful eyes and its paws together."><span class="puppy-job" id="puppyJob" hidden>self-appointed wingman</span></div>
+      <p class="eyebrow invitation-eyebrow" id="invitationEyebrow">OKAY, HERE'S WHY I MADE THIS.</p>
+      <h2 id="invitationTitle" tabindex="-1">Palak, will you go on <em>a date with me?</em></h2>
+      <p class="invitation-copy" id="invitationCopy">We could nerd out about our hobbies over coffee, or whatever you like.</p>
+      <p class="invitation-ask" id="invitationAsk">I don't really know the good places yet, so maybe you can choose? I'd just like to spend some time with you.</p>
+      <p class="signature">Abhishek</p>
+      <div class="invitation-actions"><button class="primary-button" id="yesButton"><span id="yesLabel">I'd like that</span><span aria-hidden="true">♡</span></button><button class="gentle-button" id="laterButton">Maybe another time</button></div>
+      <p class="no-pressure" id="invitationFooter">Either way, I hope this made you smile.</p>
+      <div class="response-panel" id="responsePanel" hidden><div id="replyActions"><button id="copyReply" class="primary-button">Copy a text for Abhishek</button><p class="reply-disclosure">Copy a little reply, then send it to me in our chat.</p></div><p id="copyStatus" role="status"></p></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><div class="noscript-note">The café needs JavaScript for music and little discoveries. The invitation is simple: Palak, will you go on a date with me? We could nerd out about our hobbies over coffee, or whatever you like. You can choose the place. Text me :) Abhishek</div></noscript>
+</body>
+</html>
