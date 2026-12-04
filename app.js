@@ -3,11 +3,11 @@
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const notes = {
-  travel: { icon: 'travel', kicker: 'THE POSTCARDS', title: 'Where to next?', body: "A few places on the wall, and plenty of space for more. I'd love to hear which place is still at the top of your list.", foot: 'You can tell me over coffee.' },
-  art: { icon: 'art', kicker: 'THE LITTLE GALLERY', title: 'A wall for your eye.', body: "Some pencil drawings, some art on the record sleeves. I thought you'd appreciate a place where someone paid attention to the little details.", foot: 'You get to critique the interiors.' },
-  records: { icon: 'record', kicker: 'COFFEE & RECORDS', title: 'A whole wall to browse.', body: "The vinyl café you told me about deserved a proper collection. Sleeves to flick through, good speakers, and an afternoon with no rush.", foot: "I'll let you pick the next record." },
-  ideas: { icon: 'pencil', kicker: 'THE OPEN SKETCHBOOK', title: 'Room for the next idea.', body: "I like that you have things you want to build and places you want to go. I'd love to hear what you're most excited about working on.", foot: 'Big plans welcome at this table.' },
-  dog: { icon: 'paw', kicker: 'THE MOST IMPORTANT GUEST', title: 'Obviously, a dog.', body: "I couldn't make a place for you without one. He's already claimed the warmest spot. I think we can work around him.", foot: 'He seems to approve of the café.' }
+  travel: { icon: 'travel', kicker: 'THE POSTCARDS', title: 'Where to next?', body: "I'd like to hear about your favourite trip, and where you want to go next.", foot: 'I could use a few recommendations.' },
+  art: { icon: 'art', kicker: 'THE DRAWINGS', title: 'Had to include some art.', body: "I know you like art and drawing, so I put some on the walls. You'll have to tell me what you think of my choices.", foot: 'You can judge the interiors too.' },
+  records: { icon: 'record', kicker: 'THE RECORDS', title: 'Too many records?', body: "You mentioned a vinyl café, so I may have gone a bit overboard with the collection.", foot: "You get to pick what we listen to." },
+  ideas: { icon: 'pencil', kicker: 'THE SKETCHBOOK', title: 'What are you working on?', body: "I like how ambitious you are. I want to hear more about the things you want to design and the ideas you're excited about.", foot: 'Tell me about your next project.' },
+  dog: { icon: 'paw', kicker: 'THE DOG', title: 'Obviously, a dog.', body: "I couldn't make a place for you without one. He's already claimed the warmest spot. I think we can work around him.", foot: 'He seems to approve of the café.' }
 };
 
 let toastTimer;
@@ -71,7 +71,7 @@ class CafeMusic {
   async enable() {
     this.wanted = true;
     this.error = false;
-    $('soundLabel').textContent = 'Warming up…';
+    $('soundLabel').textContent = 'Loading…';
     try {
       this.createContext();
       await this.context.resume();
@@ -131,9 +131,8 @@ class CafeMusic {
     $('invitationSoundIcon').setAttribute('href', playing ? '#icon-sound' : '#icon-mute');
     $('soundLabel').textContent = this.error ? 'Try sound' : playing ? 'Sound on' : 'Sound off';
     document.body.classList.toggle('music-on', playing);
-    $('trackSide').textContent = this.side === 'a' ? 'SIDE A · THE CAFÉ' : 'SIDE B · JUST FOR YOU';
-    $('trackTitle').textContent = this.side === 'a' ? 'A slow afternoon' : 'A table for two';
-    $('listeningNote').textContent = this.side === 'a' ? 'soft keys, warm coffee, nowhere to rush.' : 'a softer song, and a little courage.';
+    $('trackSide').textContent = this.side === 'a' ? 'SIDE A' : 'SIDE B';
+    $('trackTitle').textContent = playing ? 'Playing' : 'Paused';
   }
 }
 
@@ -152,16 +151,16 @@ function updateDiscoveryProgress() {
   const unlocked = count === discoveryCount;
   $('discoveryProgress').value = count;
   $('discoveryStatus').textContent = unlocked
-    ? "All five found. There's a record waiting for you."
-    : count === 0 ? 'Five little things to discover before the record.'
-    : `${count} of ${discoveryCount} discovered. Take a look at the others.`;
+    ? "You've read all five. Try the record."
+    : count === 0 ? 'Read the five notes, then try the record.'
+    : `${count} of ${discoveryCount} notes read.`;
   $('recordButton').disabled = !unlocked;
   $('sideBButton').disabled = !unlocked;
   $('recordButton').setAttribute('aria-label', unlocked
     ? 'Play Side B and open your invitation'
     : 'Explore all five details to unlock the record player');
-  $('sideBKicker').textContent = unlocked ? 'THIS ONE IS FOR YOU' : 'A LITTLE SOMETHING FOR LAST';
-  $('sideBHint').textContent = unlocked ? 'Put the record on' : `${discoveryCount - count} little ${discoveryCount - count === 1 ? 'detail' : 'details'} left to explore`;
+  $('sideBKicker').textContent = unlocked ? 'ONE LAST THING' : 'SAVE THIS FOR LAST';
+  $('sideBHint').textContent = unlocked ? 'Put the record on' : `${discoveryCount - count} ${discoveryCount - count === 1 ? 'note' : 'notes'} left to read`;
   document.body.classList.toggle('record-unlocked', unlocked);
 }
 
@@ -351,7 +350,7 @@ function acceptDate() {
   $('invitationEyebrow').textContent = 'WELL, THAT MADE MY DAY.';
   setInvitationTitle("It's a ", 'date, then.');
   $('invitationCopy').textContent = "Text me and tell me where you'd like to go :)";
-  $('invitationAsk').textContent = "Coffee or whatever you fancy. You pick the place; I'll bring the enthusiasm and probably too many questions.";
+  $('invitationAsk').textContent = "You pick the place, and we'll figure out a day that works for both of us.";
   $('puppyJob').hidden = true;
   document.querySelector('.invitation-actions').hidden = true;
   $('invitationFooter').hidden = true;
